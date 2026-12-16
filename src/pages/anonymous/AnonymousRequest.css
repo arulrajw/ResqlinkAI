@@ -1,0 +1,644 @@
+/* ==========================================================================
+   Anonymous Emergency Ambulance Request - ResQLink AI
+   ========================================================================== */
+
+.anon-page {
+  min-height: 100vh;
+  background: #0b1120;
+  color: #f1f5f9;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.anon-bg-glow {
+  position: absolute;
+  top: -150px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(239, 48, 53, 0.15) 0%, rgba(11, 17, 32, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.anon-bg-glow-blue {
+  position: absolute;
+  bottom: 0;
+  left: -150px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(11, 17, 32, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Header */
+.anon-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(11, 17, 32, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 24px;
+}
+
+.anon-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.anon-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: white;
+}
+
+.anon-brand-symbol {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ef3035 0%, #b91c1c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(239, 48, 53, 0.4);
+}
+
+.anon-brand-symbol i,
+.anon-brand-symbol svg {
+  color: white;
+  font-size: 20px;
+}
+
+.anon-brand-text strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.anon-brand-text strong span {
+  color: #ef3035;
+}
+
+.anon-brand-text small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.anon-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.anon-btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.anon-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+/* Main Container */
+.anon-main {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero Badge & Titles */
+.anon-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(239, 48, 53, 0.15);
+  border: 1px solid rgba(239, 48, 53, 0.35);
+  color: #fca5a5;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.anon-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+  animation: anon-pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes anon-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.anon-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px 0;
+}
+
+.anon-title span {
+  color: #ef3035;
+}
+
+.anon-sub {
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+/* Form Cards */
+.anon-card {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(16px);
+}
+
+.anon-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.anon-section-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ef3035;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.anon-section-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.anon-section-sub {
+  font-size: 12.5px;
+  color: #94a3b8;
+  margin: 2px 0 0 0;
+}
+
+/* Form Controls */
+.anon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.anon-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.anon-field:last-child {
+  margin-bottom: 0;
+}
+
+.anon-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.anon-required {
+  color: #ef4444;
+  margin-left: 3px;
+}
+
+.anon-optional {
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.anon-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.anon-input-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.anon-input,
+.anon-select,
+.anon-textarea {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 13px 14px 13px 44px;
+  color: #f8fafc;
+  font-size: 14.5px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.anon-input:focus,
+.anon-select:focus,
+.anon-textarea:focus {
+  border-color: #ef3035;
+  box-shadow: 0 0 0 3px rgba(239, 48, 53, 0.2);
+  background: rgba(15, 23, 42, 1);
+}
+
+.anon-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+.anon-textarea {
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Number of Patients Selector */
+.anon-stepper {
+  display: flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 180px;
+}
+
+.anon-step-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #cbd5e1;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.anon-step-btn:hover:not(:disabled) {
+  background: rgba(239, 48, 53, 0.25);
+  color: white;
+}
+
+.anon-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.anon-step-val {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Emergency Type Select Cards */
+.anon-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.anon-type-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.anon-type-card:hover {
+  border-color: rgba(239, 48, 53, 0.5);
+  transform: translateY(-2px);
+  background: rgba(239, 48, 53, 0.08);
+}
+
+.anon-type-card.active {
+  border-color: #ef3035;
+  background: rgba(239, 48, 53, 0.2);
+  box-shadow: 0 0 16px rgba(239, 48, 53, 0.3);
+}
+
+.anon-type-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.anon-type-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+/* Condition Pills */
+.anon-condition-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.anon-condition-btn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anon-condition-btn strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.anon-condition-btn small {
+  display: block;
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.anon-condition-btn.critical {
+  color: #f87171;
+}
+.anon-condition-btn.critical.active {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+}
+
+.anon-condition-btn.serious {
+  color: #fbbf24;
+}
+.anon-condition-btn.serious.active {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: #f59e0b;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+  color: #ffffff;
+}
+
+.anon-condition-btn.normal {
+  color: #34d399;
+}
+.anon-condition-btn.normal.active {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #10b981;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+  color: #ffffff;
+}
+
+/* Map Section */
+.anon-map-container {
+  height: 280px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  margin: 14px 0 10px;
+}
+
+.anon-map-tip {
+  font-size: 12px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.anon-gps-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.anon-gps-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.anon-gps-status.ok {
+  color: #34d399;
+}
+
+.anon-gps-status.warn {
+  color: #f87171;
+}
+
+.anon-recenter-btn {
+  background: rgba(239, 48, 53, 0.15);
+  border: 1px solid rgba(239, 48, 53, 0.3);
+  color: #fca5a5;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.anon-recenter-btn:hover {
+  background: rgba(239, 48, 53, 0.3);
+  color: white;
+}
+
+/* Submit Section */
+.anon-submit-wrap {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.anon-submit-btn {
+  background: linear-gradient(135deg, #ef3035 0%, #dc2626 60%, #b91c1c 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 24px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(239, 48, 53, 0.45);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.anon-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(239, 48, 53, 0.6);
+  filter: brightness(1.08);
+}
+
+.anon-submit-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.anon-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.anon-emergency-pulse {
+  animation: anon-btn-pulse 2s infinite;
+}
+
+@keyframes anon-btn-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 48, 53, 0.6); }
+  70% { box-shadow: 0 0 0 14px rgba(239, 48, 53, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 48, 53, 0); }
+}
+
+.anon-privacy-notice {
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.anon-privacy-notice i,
+.anon-privacy-notice svg {
+  color: #10b981;
+  margin-right: 4px;
+}
+
+/* Error Banner */
+.anon-error-banner {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .anon-main {
+    padding: 20px 14px 40px;
+  }
+  .anon-title {
+    font-size: 26px;
+  }
+  .anon-card {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+  .anon-type-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .anon-submit-btn {
+    font-size: 16px;
+    padding: 16px 20px;
+  }
+}
+

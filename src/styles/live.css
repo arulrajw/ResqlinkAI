@@ -1,0 +1,365 @@
+/* ===========================================================================
+   Shared styles for the live/realtime pieces added on top of the existing
+   dashboard designs. Everything is prefixed with rq- so it can never collide
+   with the per-dashboard CSS.
+   =========================================================================== */
+
+.rq-conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.rq-conn-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.rq-conn.connected { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.rq-conn.connected .rq-conn-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+.rq-conn.reconnecting { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.rq-conn.reconnecting .rq-conn-dot { background: #f59e0b; animation: rq-pulse 1s infinite; }
+.rq-conn.offline { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.rq-conn.offline .rq-conn-dot { background: #ef4444; }
+
+@keyframes rq-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+/* --- toasts ------------------------------------------------------------- */
+
+.rq-toasts {
+  position: fixed;
+  top: 74px;
+  right: 18px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 340px;
+}
+.rq-toast {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 38px rgba(15, 30, 60, 0.18);
+  border-left: 5px solid #64748b;
+  animation: rq-slide-in .25s ease;
+  cursor: pointer;
+}
+.rq-toast.success { border-left-color: #10b981; }
+.rq-toast.warning { border-left-color: #f59e0b; }
+.rq-toast.error   { border-left-color: #ef4444; }
+.rq-toast.info    { border-left-color: #2563eb; }
+.rq-toast-title { font-weight: 800; font-size: 14px; color: #0f1f3a; }
+.rq-toast-msg { font-size: 12.5px; color: #5b6b85; margin-top: 3px; line-height: 1.45; }
+
+@keyframes rq-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* --- banners ------------------------------------------------------------ */
+
+.rq-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.rq-banner.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.rq-banner.warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.rq-banner.info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.rq-banner.success { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+/* --- status pill -------------------------------------------------------- */
+
+.rq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* --- generic live cards ------------------------------------------------- */
+
+.rq-card {
+  background: #fff;
+  border: 1px solid #e6ecf5;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(20, 40, 80, .05);
+}
+.rq-card + .rq-card { margin-top: 18px; }
+.rq-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.rq-card-title { font-size: 18px; font-weight: 800; color: #142644; margin: 0; }
+.rq-card-sub { font-size: 12.5px; color: #64748b; margin: 4px 0 0; }
+
+.rq-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px 18px;
+}
+.rq-kv-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+.rq-kv-value { font-size: 15px; font-weight: 700; color: #16243d; word-break: break-word; }
+
+.rq-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.rq-metric {
+  background: #f7f9fc;
+  border: 1px solid #e8eef7;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.rq-metric-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.rq-metric-value { font-size: 22px; font-weight: 900; color: #16243d; margin-top: 5px; }
+
+/* --- action buttons ----------------------------------------------------- */
+
+.rq-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rq-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter .15s ease, transform .15s ease;
+  font-family: inherit;
+}
+.rq-btn:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+.rq-btn:disabled { opacity: .55; cursor: not-allowed; }
+.rq-btn.primary { background: #ef3035; color: #fff; }
+.rq-btn.green { background: #10b981; color: #fff; }
+.rq-btn.blue { background: #1d4ed8; color: #fff; }
+.rq-btn.amber { background: #f59e0b; color: #fff; }
+.rq-btn.ghost { background: #fff; color: #334155; border: 1px solid #d8e0ec; }
+.rq-btn.danger { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
+.rq-btn.block { width: 100%; }
+
+/* --- request queue ------------------------------------------------------ */
+
+.rq-request {
+  border: 2px solid #fca5a5;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 65%);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  animation: rq-flash 1.6s ease-in-out 3;
+}
+@keyframes rq-flash {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 48, 53, 0); }
+  50% { box-shadow: 0 0 0 7px rgba(239, 48, 53, .12); }
+}
+.rq-request-tag {
+  display: inline-block;
+  background: #ef3035;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  margin-bottom: 12px;
+}
+
+/* --- timeline ----------------------------------------------------------- */
+
+.rq-timeline { list-style: none; margin: 0; padding: 0; }
+.rq-timeline li {
+  position: relative;
+  padding: 0 0 18px 26px;
+  border-left: 2px solid #e2e8f0;
+}
+.rq-timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.rq-timeline li::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 2px solid #fff;
+}
+.rq-timeline li.done::before { background: #10b981; }
+.rq-timeline-title { font-size: 13.5px; font-weight: 700; color: #1e293b; }
+.rq-timeline-time { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+
+/* --- empty state -------------------------------------------------------- */
+
+.rq-empty {
+  text-align: center;
+  padding: 44px 20px;
+  color: #7b8aa3;
+}
+.rq-empty-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  color: #94a3b8;
+}
+.rq-empty-title { font-size: 16px; font-weight: 800; color: #475569; margin-bottom: 5px; }
+.rq-empty-text { font-size: 13px; line-height: 1.55; max-width: 380px; margin: 0 auto; }
+
+/* --- tables ------------------------------------------------------------- */
+
+.rq-table-wrap { overflow-x: auto; }
+.rq-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+.rq-table th {
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  border-bottom: 1px solid #e7edf6;
+  white-space: nowrap;
+}
+.rq-table td {
+  padding: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #33415a;
+  vertical-align: middle;
+}
+.rq-table tr:last-child td { border-bottom: none; }
+
+/* --- forms -------------------------------------------------------------- */
+
+.rq-field { margin-bottom: 18px; }
+.rq-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #35465f;
+  margin-bottom: 7px;
+}
+.rq-input, .rq-select, .rq-textarea {
+  width: 100%;
+  border: 1px solid #d9e1ec;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #16243d;
+  background: #fff;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.rq-input:focus, .rq-select:focus, .rq-textarea:focus {
+  border-color: #ef3035;
+  box-shadow: 0 0 0 3px rgba(239, 48, 53, .12);
+}
+.rq-textarea { min-height: 110px; resize: vertical; }
+.rq-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; }
+.rq-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.rq-chip {
+  border: 1px solid #d9e1ec;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #45566e;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .15s ease;
+}
+.rq-chip.selected { border-color: #ef3035; background: #fff1f1; color: #c81e22; }
+
+/* --- misc --------------------------------------------------------------- */
+
+.rq-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+.rq-muted { color: #7b8aa3; }
+.rq-stack { display: flex; flex-direction: column; gap: 16px; }
+.rq-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rq-spacer { flex: 1; }
+
+.rq-page-title { font-size: 26px; font-weight: 900; color: #16243d; margin: 0 0 6px; }
+.rq-page-sub { font-size: 13.5px; color: #6b7c96; margin: 0 0 22px; }
+
+.rq-spin { animation: rq-rotate 1s linear infinite; }
+@keyframes rq-rotate { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .rq-toasts { left: 12px; right: 12px; max-width: none; top: 68px; }
+  .rq-card { padding: 17px; }
+  .rq-page-title { font-size: 21px; }
+}
+
+/* ---------------------------------------------------------------------------
+   The original dashboards styled their nav entries as <button>. They are now
+   react-router <Link>s (so navigation no longer reloads the page and drops the
+   session), which means they render as <a> and need these resets to look
+   pixel-identical to before.
+   --------------------------------------------------------------------------- */
+
+.nav-button,
+.driver-nav-button,
+.nav-item,
+.sos-button,
+.support-button,
+.emergency-call,
+.view-all,
+.request-button,
+.guide-button,
+.assistance-button,
+.online-button,
+.quick-action {
+  text-decoration: none;
+}
