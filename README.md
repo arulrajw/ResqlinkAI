@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DT_AMBUL — ResQLink AI
 
 A real-time ambulance emergency network. **One backend, one database, one frontend URL**, three
@@ -241,3 +242,6 @@ src/
 | `ETA unavailable` | The device is reporting no speed (stationary, or a laptop with no GPS chip). Expected, not a bug. |
 | Request does not reach a driver | That driver is OFFLINE. Press **GO ONLINE**. |
 | Want a clean slate | Stop the servers and delete `backend/resqlink.db`; the demo accounts are re-seeded on the next start. |
+=======
+# ResqlinkAI
+>>>>>>> 9254f94ffe70b7cfc46eb37dbc3148c268204586
